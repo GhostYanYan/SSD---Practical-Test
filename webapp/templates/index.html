@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><title>Search</title></head>
+<body>
+  <h1>Search</h1>
+  {% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+  <form action="/search" method="POST" onsubmit="return validateForm()">
+    <input type="text" id="q" name="q" minlength="1" maxlength="50" required>
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    // Frontend validation (mirrors backend allow-list check).
+    // Not a security control on its own -- backend is authoritative --
+    // just gives the user immediate feedback.
+    function validateForm() {
+      var term = document.getElementById('q').value;
+      var pattern = /^[A-Za-z0-9 ]{1,50}$/;
+      if (!pattern.test(term)) {
+        alert('Invalid search term. Use only letters, digits and spaces (1-50 characters).');
+        return false;
+      }
+      return true;
+    }
+  </script>
+</body>
+</html>
