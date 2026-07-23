@@ -1,4 +1,4 @@
-name: CI - Dependency Check, Integration and UI Tests
+name: CI - Dependency Check, Integration/UI Tests, ESLint Security Scan
 
 on:
   push:
@@ -8,6 +8,23 @@ on:
   workflow_dispatch:
 
 jobs:
+  eslint-security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install ESLint and security plugin
+        run: npm install
+
+      - name: Run ESLint security scan
+        run: npm run lint
+
   dependency-check:
     runs-on: ubuntu-latest
     steps:
